@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<title>Starpage</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+:root {
+  --bg: #f8f9fa;
+  --color: #202124;
+  --accent: #2563eb;
+  --hover: #1d4ed8;
+  --card: #ffffff;
+  --border: #e0e0e0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--color);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  margin: 0;
+  padding: 0;
+  transition: background 0.3s, color 0.3s;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover {
+  color: var(--hover);
+}
+
+/* Navigation bar */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 210px;
+  height: 100%;
+  background-color: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+.nav a {
+  display: block;
+  margin: 10px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.nav a:hover {
+  background-color: rgba(37, 99, 235, 0.1);
+}
+
+/* Main Section */
+.welcoming {
+  margin-left: 230px;
+  text-align: center;
+  margin-top: 40px;
+}
+.welcoming h1 {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.welcoming p {
+  margin-top: 0;
+  color: #5f6368;
+}
+
+.main {
+  margin-left: 230px;
+  padding: 20px 40px 60px;
+}
+.main h2 {
+  font-weight: 600;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+.main h3 {
+  font-weight: 500;
+  margin-top: 25px;
+}
+
+/* Input and buttons */
+input[type="text"] {
+  width: 220px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  outline: none;
+}
+input:focus {
+  border-color: var(--accent);
+}
+button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+button:hover {
+  background: var(--hover);
+}
+
+/* Settings */
+.settings {
+  position: fixed;
+  top: 60px;
+  right: 20px;
+  text-align: left;
+  background: var(--card);
+  padding: 15px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 260px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  display: none;
+  z-index: 100;
+}
+
+.settings-btn {
+  position: fixed;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  color: var(--accent);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+}
+.settings-btn:hover {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+select {
+  width: 100%;
+  margin: 6px 0 12px;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.settings input[type="text"] {
+  width: 100%;
+  margin: 4px 0 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-content">
+    <a href="#dev">Development</a>
+    <a href="#study">Learning</a>
+    <a href="#tools">Tools</a>
+    <a href="#search">Search</a>
+    <a href="#entertainment">Entertainment</a>
+    <a href="#essentials">Essentials</a>
+  </div>
+</div>
+
+<!-- Settings button with Bootstrap Icon -->
+<button class="settings-btn"><i class="bi bi-gear-fill"></i></button>
+
+<!-- Settings menu -->
+<div class="settings" id="settingsMenu">
+  <label for="searchEngine">Default Search Engine:</label>
+  <select id="searchEngine">
+    <option value="https://kagi.com/search?q=">Kagi</option>
+    <option value="https://www.google.com/search?q=">Google</option>
+    <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+    <option value="https://www.bing.com/search?q=">Bing</option>
+    <option value="https://www.startpage.com/do/search?q=">Startpage</option>
+    <option value="https://www.perplexity.ai/search?q=">Perplexity</option>
+  </select>
+
+  <label for="theme">Theme:</label>
+  <select id="theme">
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+    <option value="blue">Blue</option>
+  </select>
+
+  <label for="fontChoice">Font:</label>
+  <select id="fontChoice">
+    <option value="'Inter', sans-serif">Default</option>
+    <option value="monospace">Monospace</option>
+    <option value="Georgia, serif">Georgia</option>
+  </select>
+
+  <!-- Title customizer -->
+  <label for="customTitle">Custom Title:</label>
+  <input type="text" id="customTitle" placeholder="Welcome Your Name!">
+
+  <label for="customSubtitle">Custom Subtitle:</label>
+  <input type="text" id="customSubtitle" placeholder="What are you going to do today?">
+
+  <button id="saveSettings">Save</button>
+</div>
+
+<!-- Welcome -->
+<div class="welcoming">
+  <h1 id="welcomeTitle">Welcome <i>Your Name</i>!</h1>
+  <p id="welcomeSubtitle">What are you going to do today?</p>
+  
+  <h3 id="search">Search</h3>
+  <input type="text" id="searchQuery" placeholder="Search...">
+  <button id="searchBtn">Go</button><br>
+  <div id="kagi_Duckduckgo_only">
+    <a href="https://duckduckgo.com/bangs" target="_blank">search query arguments</a><br>
+    <p>
+    !gls -> golang.org <br>
+    !gopkg -> pkg.go.dev <br>
+    !w -> wikipedia <br>
+    !git -> github search<br>
+    !flathub -> flathub search <br>
+    !r -> reddit.com <br>
+    !adoc -> ansible docs <br>
+    </p>
+  </div>
+</div>
+
+<!-- Main content -->
+<div class="main">
+  <h2>Links</h2>
+
+  <h3 id="dev">Development</h3>
+  <a href="https://github.com/">GitHub</a><br>
+  <a href="https://codepen.io/">CodePen</a><br>
+  <a href="https://stackoverflow.com/">Stack Overflow</a><br>
+  <a href="https://developer.mozilla.org/">MDN Docs</a><br>
+  <a href="https://replit.com/">Replit</a><br>
+
+  <h3 id="study">Learning</h3>
+  <a href="https://khanacademy.org">Khan Academy</a><br>
+  <a href="https://www.freecodecamp.org/">FreeCodeCamp</a><br>
+  <a href="https://www.coursera.org/">Coursera</a><br>
+  <a href="https://www.edx.org/">edX</a><br>
+  <a href="https://www.w3schools.com/">W3Schools</a><br>
+
+  <h3 id="tools">Tools</h3>
+  <a href="https://regex101.com/">Regex101</a><br>
+  <a href="https://jsonlint.com/">JSONLint</a><br>
+  <a href="https://app.netlify.com/">Netlify</a><br>
+  <a href="https://vercel.com/">Vercel</a><br>
+  <a href="https://sharex.github.io/">ShareX</a><br>
+
+  <h3 id="entertainment">Entertainment</h3>
+  <a href="https://www.youtube.com/">YouTube</a><br>
+  <a href="https://www.netflix.com/">Netflix</a><br>
+  <a href="https://www.twitch.tv/">Twitch</a><br>
+  <a href="https://soundcloud.com/">SoundCloud</a><br>
+
+  <h3 id="essentials">Essentials</h3>
+  <a href="https://vault.bitwarden.com/#/vault">Bitwarden</a><br>
+  <a href="https://app.raindrop.io/">Raindrop</a><br>
+  <a href="https://calendar.google.com/">Google Calendar</a><br>
+  <a href="https://mail.google.com/">Gmail</a><br>
+  <a href="https://todoist.com/">Todoist</a><br>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+  const storedEngine = localStorage.getItem("searchEngine");
+  const storedTheme = localStorage.getItem("theme");
+  const storedFont = localStorage.getItem("font");
+  const storedTitle = localStorage.getItem("customTitle");
+  const storedSubtitle = localStorage.getItem("customSubtitle");
+
+  // Hide/show Kagi/DuckDuckGo-only link based on search engine
+  function updateKagiDuckLinkVisibility() {
+    const engine = localStorage.getItem("searchEngine") 
+      || "https://www.google.com/search?q=";
+    const isDuck = engine.startsWith("https://duckduckgo.com/");
+    const isKagi = engine.startsWith("https://kagi.com/");
+    if (isDuck || isKagi) {
+      $("#kagi_Duckduckgo_only").show();
+    } else {
+      $("#kagi_Duckduckgo_only").hide();
+    }
+  }
+
+  // Initial apply
+  updateKagiDuckLinkVisibility();
+
+  if (storedEngine) $("#searchEngine").val(storedEngine);
+  if (storedTheme) applyTheme(storedTheme);
+  if (storedFont) $("body").css("font-family", storedFont);
+
+  // Apply stored custom title/subtitle
+  if (storedTitle) {
+    $("#welcomeTitle").text(storedTitle);
+    $("#customTitle").val(storedTitle);
+  }
+  if (storedSubtitle) {
+    $("#welcomeSubtitle").text(storedSubtitle);
+    $("#customSubtitle").val(storedSubtitle);
+  }
+
+  $(".settings-btn").click(() => $("#settingsMenu").toggle());
+
+  $("#saveSettings").click(() => {
+    const engine = $("#searchEngine").val();
+    const theme = $("#theme").val();
+    const font = $("#fontChoice").val();
+    const customTitle = $("#customTitle").val().trim();
+    const customSubtitle = $("#customSubtitle").val().trim();
+
+    localStorage.setItem("searchEngine", engine);
+    localStorage.setItem("theme", theme);
+    localStorage.setItem("font", font);
+
+    // Save and apply custom title/subtitle
+    if (customTitle) {
+      localStorage.setItem("customTitle", customTitle);
+      $("#welcomeTitle").text(customTitle);
+    } else {
+      localStorage.removeItem("customTitle");
+      $("#welcomeTitle").html('Welcome <i>Your Name</i>!');
+    }
+
+    if (customSubtitle) {
+      localStorage.setItem("customSubtitle", customSubtitle);
+      $("#welcomeSubtitle").text(customSubtitle);
+    } else {
+      localStorage.removeItem("customSubtitle");
+      $("#welcomeSubtitle").text('What are you going to do today?');
+    }
+
+    applyTheme(theme);
+    $("body").css("font-family", font);
+
+    // Recalculate visibility after changing engine
+    updateKagiDuckLinkVisibility();
+
+    alert("Settings saved!");
+    $("#settingsMenu").hide();
+  });
+
+  function doSearch() {
+    const queryInput = $("#searchQuery");
+    const query = queryInput.val();
+    const engine = localStorage.getItem("searchEngine") || "https://www.google.com/search?q=";
+    if (query.trim()) {
+      window.open(engine + encodeURIComponent(query), "_blank");
+      // Clear input after search
+      queryInput.val("");
+    }
+  }
+
+  $("#searchBtn").click(doSearch);
+
+  // Allow Enter to trigger search
+  $("#searchQuery").on("keydown", function(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      doSearch();
+    }
+  });
+
+  function applyTheme(theme) {
+    if (theme === "dark") {
+      document.documentElement.style.setProperty("--bg", "#121212");
+      document.documentElement.style.setProperty("--color", "#f1f1f1");
+      document.documentElement.style.setProperty("--card", "#1e1e1e");
+      document.documentElement.style.setProperty("--border", "#333");
+      document.documentElement.style.setProperty("--accent", "#60a5fa");
+    } else if (theme === "blue") {
+      document.documentElement.style.setProperty("--bg", "#eaf1ff");
+      document.documentElement.style.setProperty("--color", "#00214d");
+      document.documentElement.style.setProperty("--card", "#ffffff");
+      document.documentElement.style.setProperty("--border", "#bfd7ff");
+      document.documentElement.style.setProperty("--accent", "#2463eb");
+    } else {
+      document.documentElement.style.setProperty("--bg", "#f8f9fa");
+      document.documentElement.style.setProperty("--color", "#202124");
+      document.documentElement.style.setProperty("--card", "#ffffff");
+      document.documentElement.style.setProperty("--border", "#e0e0e0");
+      document.documentElement.style.setProperty("--accent", "#2563eb");
+    }
+  }
+});
+</script>
+
+</body>
+</html>
+
