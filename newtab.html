@@ -4,6 +4,37 @@
 <meta charset="UTF-8">
 <title>Starpage</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<script>
+(function() {
+  // Read stored theme or default to dark
+  var theme = localStorage.getItem("theme") || "dark";
+
+  function applyTheme(theme) {
+    if (theme === "dark") {
+      document.documentElement.style.setProperty("--bg", "#121212");
+      document.documentElement.style.setProperty("--color", "#f1f1f1");
+      document.documentElement.style.setProperty("--card", "#1e1e1e");
+      document.documentElement.style.setProperty("--border", "#333");
+      document.documentElement.style.setProperty("--accent", "#60a5fa");
+    } else if (theme === "blue") {
+      document.documentElement.style.setProperty("--bg", "#eaf1ff");
+      document.documentElement.style.setProperty("--color", "#00214d");
+      document.documentElement.style.setProperty("--card", "#ffffff");
+      document.documentElement.style.setProperty("--border", "#bfd7ff");
+      document.documentElement.style.setProperty("--accent", "#2463eb");
+    } else {
+      document.documentElement.style.setProperty("--bg", "#f8f9fa");
+      document.documentElement.style.setProperty("--color", "#202124");
+      document.documentElement.style.setProperty("--card", "#ffffff");
+      document.documentElement.style.setProperty("--border", "#e0e0e0");
+      document.documentElement.style.setProperty("--accent", "#2563eb");
+    }
+  }
+
+  applyTheme(theme);
+})();
+</script>
+
 <style>
 :root {
   --bg: #f8f9fa;
@@ -286,129 +317,7 @@ label {
   <a href="https://todoist.com/">Todoist</a><br>
 </div>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-<script>
-$(document).ready(function(){
-  const storedEngine = localStorage.getItem("searchEngine");
-  const storedTheme = localStorage.getItem("theme");
-  const storedFont = localStorage.getItem("font");
-  const storedTitle = localStorage.getItem("customTitle");
-  const storedSubtitle = localStorage.getItem("customSubtitle");
-
-  // Hide/show Kagi/DuckDuckGo-only link based on search engine
-  function updateKagiDuckLinkVisibility() {
-    const engine = localStorage.getItem("searchEngine") 
-      || "https://www.google.com/search?q=";
-    const isDuck = engine.startsWith("https://duckduckgo.com/");
-    const isKagi = engine.startsWith("https://kagi.com/");
-    if (isDuck || isKagi) {
-      $("#kagi_Duckduckgo_only").show();
-    } else {
-      $("#kagi_Duckduckgo_only").hide();
-    }
-  }
-
-  // Initial apply
-  updateKagiDuckLinkVisibility();
-
-  if (storedEngine) $("#searchEngine").val(storedEngine);
-  if (storedTheme) applyTheme(storedTheme);
-  if (storedFont) $("body").css("font-family", storedFont);
-
-  // Apply stored custom title/subtitle
-  if (storedTitle) {
-    $("#welcomeTitle").text(storedTitle);
-    $("#customTitle").val(storedTitle);
-  }
-  if (storedSubtitle) {
-    $("#welcomeSubtitle").text(storedSubtitle);
-    $("#customSubtitle").val(storedSubtitle);
-  }
-
-  $(".settings-btn").click(() => $("#settingsMenu").toggle());
-
-  $("#saveSettings").click(() => {
-    const engine = $("#searchEngine").val();
-    const theme = $("#theme").val();
-    const font = $("#fontChoice").val();
-    const customTitle = $("#customTitle").val().trim();
-    const customSubtitle = $("#customSubtitle").val().trim();
-
-    localStorage.setItem("searchEngine", engine);
-    localStorage.setItem("theme", theme);
-    localStorage.setItem("font", font);
-
-    // Save and apply custom title/subtitle
-    if (customTitle) {
-      localStorage.setItem("customTitle", customTitle);
-      $("#welcomeTitle").text(customTitle);
-    } else {
-      localStorage.removeItem("customTitle");
-      $("#welcomeTitle").html('Welcome <i>Your Name</i>!');
-    }
-
-    if (customSubtitle) {
-      localStorage.setItem("customSubtitle", customSubtitle);
-      $("#welcomeSubtitle").text(customSubtitle);
-    } else {
-      localStorage.removeItem("customSubtitle");
-      $("#welcomeSubtitle").text('What are you going to do today?');
-    }
-
-    applyTheme(theme);
-    $("body").css("font-family", font);
-
-    // Recalculate visibility after changing engine
-    updateKagiDuckLinkVisibility();
-
-    alert("Settings saved!");
-    $("#settingsMenu").hide();
-  });
-
-  function doSearch() {
-    const queryInput = $("#searchQuery");
-    const query = queryInput.val();
-    const engine = localStorage.getItem("searchEngine") || "https://www.google.com/search?q=";
-    if (query.trim()) {
-      window.open(engine + encodeURIComponent(query), "_blank");
-      // Clear input after search
-      queryInput.val("");
-    }
-  }
-
-  $("#searchBtn").click(doSearch);
-
-  // Allow Enter to trigger search
-  $("#searchQuery").on("keydown", function(e) {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      doSearch();
-    }
-  });
-
-  function applyTheme(theme) {
-    if (theme === "dark") {
-      document.documentElement.style.setProperty("--bg", "#121212");
-      document.documentElement.style.setProperty("--color", "#f1f1f1");
-      document.documentElement.style.setProperty("--card", "#1e1e1e");
-      document.documentElement.style.setProperty("--border", "#333");
-      document.documentElement.style.setProperty("--accent", "#60a5fa");
-    } else if (theme === "blue") {
-      document.documentElement.style.setProperty("--bg", "#eaf1ff");
-      document.documentElement.style.setProperty("--color", "#00214d");
-      document.documentElement.style.setProperty("--card", "#ffffff");
-      document.documentElement.style.setProperty("--border", "#bfd7ff");
-      document.documentElement.style.setProperty("--accent", "#2463eb");
-    } else {
-      document.documentElement.style.setProperty("--bg", "#f8f9fa");
-      document.documentElement.style.setProperty("--color", "#202124");
-      document.documentElement.style.setProperty("--card", "#ffffff");
-      document.documentElement.style.setProperty("--border", "#e0e0e0");
-      document.documentElement.style.setProperty("--accent", "#2563eb");
-    }
-  }
-});
-</script>
+<script src="main.js"></script>
 
 </body>
 </html>
